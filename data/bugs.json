@@ -1,0 +1,100 @@
+[
+  {
+    "id": "BUG-001",
+    "title": "Login error message does not auto-dismiss on retry",
+    "description": "After a failed login attempt, the red error banner remains visible even after the user starts typing in the username field. The error should clear on user interaction.",
+    "steps_to_reproduce": [
+      "Navigate to https://www.saucedemo.com",
+      "Enter an invalid username and password",
+      "Click the Login button",
+      "Observe the error banner",
+      "Start typing in the username field",
+      "Error banner remains visible — expected it to dismiss"
+    ],
+    "severity": "low",
+    "status": "open",
+    "test_case": "TC_LOGIN_002",
+    "reported_by": "automation",
+    "created_at": "2024-01-15T09:00:00",
+    "updated_at": "2024-01-15T09:00:00",
+    "screenshot": null
+  },
+  {
+    "id": "BUG-002",
+    "title": "Locked-out user error message lacks guidance",
+    "description": "The locked_out_user account shows a generic error without any instructions for how the user can unlock their account or contact support.",
+    "steps_to_reproduce": [
+      "Navigate to https://www.saucedemo.com",
+      "Enter username: locked_out_user",
+      "Enter password: secret_sauce",
+      "Click Login",
+      "Error shown: 'Sorry, this user has been locked out.' — no next steps provided"
+    ],
+    "severity": "medium",
+    "status": "open",
+    "test_case": "TC_LOGIN_003",
+    "reported_by": "automation",
+    "created_at": "2024-01-15T09:05:00",
+    "updated_at": "2024-01-15T09:05:00",
+    "screenshot": null
+  },
+  {
+    "id": "BUG-003",
+    "title": "Sort dropdown resets to default on page refresh",
+    "description": "When a user selects a non-default sort option (e.g., Price: Low to High) and then refreshes the browser, the sort order resets to the default (Name: A to Z), discarding the user's preference.",
+    "steps_to_reproduce": [
+      "Log in with standard_user / secret_sauce",
+      "On the inventory page, select 'Price (low to high)' from the sort dropdown",
+      "Confirm products are sorted by ascending price",
+      "Refresh the page (F5)",
+      "Observe sort order reverts to 'Name (A to Z)'"
+    ],
+    "severity": "low",
+    "status": "in_progress",
+    "test_case": "TC_SEARCH_004",
+    "reported_by": "automation",
+    "created_at": "2024-01-15T09:10:00",
+    "updated_at": "2024-01-16T14:00:00",
+    "screenshot": null
+  },
+  {
+    "id": "BUG-004",
+    "title": "Cart badge count not updated when removing item via cart page",
+    "description": "Removing a product from the cart page does not immediately update the shopping cart icon badge count in the header until the page is reloaded.",
+    "steps_to_reproduce": [
+      "Log in with standard_user / secret_sauce",
+      "Add 'Sauce Labs Backpack' to the cart",
+      "Confirm badge shows '1'",
+      "Click the cart icon to open the cart",
+      "Click 'Remove' on the item",
+      "Observe: badge still shows '1' instead of disappearing"
+    ],
+    "severity": "high",
+    "status": "open",
+    "test_case": "TC_CART_005",
+    "reported_by": "automation",
+    "created_at": "2024-01-15T09:20:00",
+    "updated_at": "2024-01-15T09:20:00",
+    "screenshot": null
+  },
+  {
+    "id": "BUG-005",
+    "title": "Checkout accepts blank postal code on form re-submission",
+    "description": "After a validation error for missing postal code, clearing and resubmitting the form with a blank postal code does not re-trigger the error banner on the second attempt.",
+    "steps_to_reproduce": [
+      "Add any item to cart and proceed to checkout step one",
+      "Fill in first name and last name, leave postal code empty",
+      "Click Continue — error displayed: 'Error: Postal Code is required'",
+      "Click the X on the error to dismiss it",
+      "Click Continue again without filling postal code",
+      "No error displayed — form proceeds to step two"
+    ],
+    "severity": "critical",
+    "status": "open",
+    "test_case": "TC_CHECKOUT_005",
+    "reported_by": "automation",
+    "created_at": "2024-01-15T09:30:00",
+    "updated_at": "2024-01-15T09:30:00",
+    "screenshot": null
+  }
+]

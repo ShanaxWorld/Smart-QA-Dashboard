@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Dashboard — Smart Automation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ── Header ────────────────────────────────────────────────────────── -->
+  <header>
+    <div>
+      <div class="logo">&#x1F9EA; QA Dashboard</div>
+      <div class="subtitle">Selenium · PyTest · Saucedemo.com</div>
+    </div>
+    <div class="run-time">
+      Last run: <strong>{{ test_summary.last_run }}</strong>
+    </div>
+  </header>
+
+  <!-- ── Test stat cards ───────────────────────────────────────────────── -->
+  <p class="section-title">Test Results</p>
+  <div class="stat-grid">
+    <div class="stat-card blue">
+      <div class="label">Total Tests</div>
+      <div class="value">{{ test_summary.total }}</div>
+    </div>
+    <div class="stat-card green">
+      <div class="label">Passed</div>
+      <div class="value">{{ test_summary.passed }}</div>
+    </div>
+    <div class="stat-card red">
+      <div class="label">Failed</div>
+      <div class="value">{{ test_summary.failed }}</div>
+    </div>
+    <div class="stat-card yellow">
+      <div class="label">Skipped</div>
+      <div class="value">{{ test_summary.skipped }}</div>
+    </div>
+    <div class="stat-card {% if test_summary.pass_rate >= 90 %}green{% elif test_summary.pass_rate >= 70 %}yellow{% else %}red{% endif %}">
+      <div class="label">Pass Rate</div>
+      <div class="value">{{ test_summary.pass_rate }}%</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill"
+             style="width:{{ test_summary.pass_rate }}%;
+                    background:{% if test_summary.pass_rate >= 90 %}var(--green){% elif test_summary.pass_rate >= 70 %}var(--yellow){% else %}var(--red){% endif %}">
+        </div>
+      </div>
+    </div>
+    <div class="stat-card blue">
+      <div class="label">Duration (s)</div>
+      <div class="value">{{ test_summary.duration }}</div>
+    </div>
+  </div>
+
+  <!-- ── Bug stat cards ────────────────────────────────────────────────── -->
+  <p class="section-title">Bug Tracker</p>
+  <div class="stat-grid">
+    <div class="stat-card purple">
+      <div class="label">Total Bugs</div>
+      <div class="value">{{ bug_summary.total }}</div>
+    </div>
+    {% for status, count in bug_summary.by_status.items() %}
+    <div class="stat-card {% if status == 'open' %}red{% elif status == 'resolved' or status == 'closed' %}green{% else %}yellow{% endif %}">
+      <div class="label">{{ status | replace('_', ' ') | title }}</div>
+      <div class="value">{{ count }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── Charts ────────────────────────────────────────────────────────── -->
+  <div class="charts-row">
+
+    <!-- Donut: Pass / Fail / Skip -->
+    <div class="chart-card">
+      <h3>Test Outcomes</h3>
+      <div class="chart-canvas-wrap">
+        <canvas id="testOutcomeChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Bar: bugs by severity -->
+    <div class="chart-card">
+      <h3>Bugs by Severity</h3>
+      <div class="chart-canvas-wrap">
+        <canvas id="bugSeverityChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Doughnut: bugs by status -->
+    <div class="chart-card">
+      <h3>Bugs by Status</h3>
+      <div class="chart-canvas-wrap">
+        <canvas id="bugStatusChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── By-marker breakdown ───────────────────────────────────────────── -->
+  {% if test_summary.by_marker %}
+  <p class="section-title">Results by Marker</p>
+  <div class="marker-grid" style="margin-bottom:2.5rem">
+    {% for marker, stats in test_summary.by_marker.items() %}
+    <div class="marker-card">
+      <div class="name">{{ marker }}</div>
+      <div class="counts">
+        <span style="color:var(--green)">&#10003; {{ stats.passed }}</span> &nbsp;
+        <span style="color:var(--red)">&#10005; {{ stats.failed }}</span> &nbsp;
+        / {{ stats.total }}
+      </div>
+      <div class="progress-bar-wrap" style="margin-top:.5rem">
+        <div class="progress-bar-fill"
+             style="width:{{ (stats.passed / stats.total * 100) | round(0) if stats.total else 0 }}%;
+                    background:var(--green)">
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ── Recent tests table ────────────────────────────────────────────── -->
+  <div class="table-card">
+    <div class="table-card-header">
+      <h2>Recent Test Runs</h2>
+      <a href="/api/tests" target="_blank" style="font-size:.8rem;color:var(--muted)">JSON &#8599;</a>
+    </div>
+    {% if recent_tests %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Test ID</th>
+          <th>Outcome</th>
+          <th>Duration</th>
+          <th>Markers</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for test in recent_tests | reverse %}
+        <tr>
+          <td class="truncate" title="{{ test.nodeid }}">{{ test.nodeid.split('::')[-1] }}</td>
+          <td><span class="badge badge-{{ test.outcome }}">{{ test.outcome }}</span></td>
+          <td>{{ test.duration }}s</td>
+          <td>
+            {% for m in test.markers %}
+            <span class="badge badge-skipped" style="margin-right:.25rem">{{ m }}</span>
+            {% endfor %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="padding:1.5rem;color:var(--muted);font-size:.9rem">
+      No test results yet. Run <code>pytest</code> to generate results.
+    </p>
+    {% endif %}
+  </div>
+
+  <!-- ── Bugs table ────────────────────────────────────────────────────── -->
+  <div class="table-card">
+    <div class="table-card-header">
+      <h2>Logged Bugs</h2>
+      <a href="/api/bugs" target="_blank" style="font-size:.8rem;color:var(--muted)">JSON &#8599;</a>
+    </div>
+    {% if recent_bugs %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Test Case</th>
+          <th>Reported</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for bug in recent_bugs %}
+        <tr>
+          <td><strong>{{ bug.id }}</strong></td>
+          <td class="truncate" title="{{ bug.title }}">{{ bug.title }}</td>
+          <td><span class="badge badge-{{ bug.severity }}">{{ bug.severity }}</span></td>
+          <td>
+            <span class="badge badge-{{ bug.status }}">
+              {{ bug.status | replace('_', ' ') }}
+            </span>
+          </td>
+          <td>{{ bug.test_case or '—' }}</td>
+          <td style="color:var(--muted);font-size:.8rem">{{ bug.created_at[:10] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="padding:1.5rem;color:var(--muted);font-size:.9rem">No bugs logged yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────────────────────── -->
+  <footer>
+    <span>Smart QA Automation &mdash; Selenium + PyTest</span>
+    <span>Target: <a href="https://www.saucedemo.com" target="_blank">saucedemo.com</a></span>
+  </footer>
+
+</div>
+
+<!-- ── Charts JS ──────────────────────────────────────────────────────────── -->
+<script>
+  const CHART_DEFAULTS = {
+    color: '#94a3b8',
+    plugins: { legend: { labels: { color: '#94a3b8', boxWidth: 12 } } },
+  };
+  Chart.defaults.color = '#94a3b8';
+
+  // 1. Test outcomes doughnut
+  new Chart(document.getElementById('testOutcomeChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Passed', 'Failed', 'Error', 'Skipped'],
+      datasets: [{
+        data: [
+          {{ test_summary.passed }},
+          {{ test_summary.failed }},
+          {{ test_summary.error }},
+          {{ test_summary.skipped }}
+        ],
+        backgroundColor: ['#4ade80', '#f87171', '#fb923c', '#fbbf24'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      cutout: '65%',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 12, boxWidth: 12 } }
+      }
+    }
+  });
+
+  // 2. Bugs by severity bar
+  new Chart(document.getElementById('bugSeverityChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ bug_summary.by_severity.keys() | list | tojson }},
+      datasets: [{
+        label: 'Bugs',
+        data: {{ bug_summary.by_severity.values() | list | tojson }},
+        backgroundColor: ['#f87171', '#fb923c', '#fbbf24', '#94a3b8'],
+        borderRadius: 6,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+        y: { ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: '#334155' }, beginAtZero: true }
+      }
+    }
+  });
+
+  // 3. Bugs by status doughnut
+  new Chart(document.getElementById('bugStatusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: {{ bug_summary.by_status.keys() | list | tojson }},
+      datasets: [{
+        data: {{ bug_summary.by_status.values() | list | tojson }},
+        backgroundColor: ['#f87171', '#fbbf24', '#38bdf8', '#4ade80'],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      cutout: '65%',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 12, boxWidth: 12 } }
+      }
+    }
+  });
+</script>
+</body>
+</html>

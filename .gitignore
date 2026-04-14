@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Pytest / Reports
+reports/*.html
+reports/*.xml
+.pytest_cache/
+.cache/
+
+# Screenshots (keep folder, ignore images)
+screenshots/*.png
+screenshots/*.jpg
+!screenshots/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WebDriver binaries
+drivers/
+.claude/

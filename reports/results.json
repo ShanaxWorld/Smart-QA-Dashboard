@@ -1,0 +1,161 @@
+{
+  "created_at": "2026-04-15 02:58:01",
+  "exit_status": 0,
+  "duration": 30.28,
+  "tests": [
+    {
+      "nodeid": "tests/test_cart.py::TestCart::test_add_single_product_badge",
+      "outcome": "passed",
+      "duration": 0.113,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_cart.py::TestCart::test_add_multiple_products_badge",
+      "outcome": "passed",
+      "duration": 0.17,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_cart.py::TestCart::test_product_appears_in_cart",
+      "outcome": "passed",
+      "duration": 0.191,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_cart.py::TestCart::test_remove_from_products_page",
+      "outcome": "passed",
+      "duration": 10.687,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_cart.py::TestCart::test_remove_from_cart_page",
+      "outcome": "passed",
+      "duration": 10.774,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_cart.py::TestCart::test_continue_shopping_returns_to_products",
+      "outcome": "passed",
+      "duration": 0.183,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_cart.py::TestCart::test_cart_persists_after_navigation",
+      "outcome": "passed",
+      "duration": 0.262,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_login.py::TestLogin::test_valid_login",
+      "outcome": "passed",
+      "duration": 1.538,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_login.py::TestLogin::test_invalid_credentials",
+      "outcome": "passed",
+      "duration": 1.299,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_login.py::TestLogin::test_locked_out_user",
+      "outcome": "passed",
+      "duration": 1.244,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_login.py::TestLogin::test_empty_username",
+      "outcome": "passed",
+      "duration": 1.061,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_login.py::TestLogin::test_empty_password",
+      "outcome": "passed",
+      "duration": 1.243,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_login.py::TestLogin::test_logout",
+      "outcome": "passed",
+      "duration": 0.69,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_all_products_displayed",
+      "outcome": "passed",
+      "duration": 0.02,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_sort_az",
+      "outcome": "passed",
+      "duration": 0.107,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_sort_za",
+      "outcome": "passed",
+      "duration": 0.134,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_sort_price_low_high",
+      "outcome": "passed",
+      "duration": 0.14,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_sort_price_high_low",
+      "outcome": "passed",
+      "duration": 0.143,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_product_keyword_present[Sauce]",
+      "outcome": "passed",
+      "duration": 0.066,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_product_keyword_present[Bike]",
+      "outcome": "passed",
+      "duration": 0.074,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_product_keyword_present[Jacket]",
+      "outcome": "passed",
+      "duration": 0.065,
+      "markers": [],
+      "longrepr": null
+    },
+    {
+      "nodeid": "tests/test_search.py::TestSearch::test_product_keyword_present[Bolt]",
+      "outcome": "passed",
+      "duration": 0.074,
+      "markers": [],
+      "longrepr": null
+    }
+  ]
+}
